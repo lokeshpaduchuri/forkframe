@@ -1,0 +1,34 @@
+<section class="space-y-4">
+  <div class="sticky top-14 z-[5] -mx-4 overflow-x-auto border-y bg-brandbg px-4 py-2">
+    <div class="flex w-max gap-2">
+      <a *ngFor="let category of categories()" [href]="'#' + category._id" class="chip bg-secondary/10 text-secondary">{{ category.title }}</a>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-2">
+    <button class="chip border" [ngClass]="{ 'bg-primary text-white': activeTag() === '' }" (click)="activeTag.set('')">All</button>
+    <button *ngFor="let tag of tags" class="chip border" [ngClass]="{ 'bg-primary text-white': activeTag() === tag }" (click)="activeTag.set(tag)">{{ tag }}</button>
+    <input class="rounded border px-3 py-1 text-sm" [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="Search menu" />
+  </div>
+
+  <article *ngFor="let category of filteredCategories()" [id]="category._id" class="space-y-3">
+    <h2 class="text-xl font-semibold text-primary">{{ category.title }}</h2>
+    <div class="grid gap-3">
+      <div *ngFor="let item of category.items" class="rounded-xl border p-3" [ngClass]="{ 'opacity-50': !item.available }">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="font-semibold">{{ item.name }}</h3>
+            <p class="text-sm text-slate-600">{{ item.description }}</p>
+            <p class="mt-1 text-xs text-slate-500">{{ item.tags.join(' • ') }}</p>
+            <p *ngIf="!item.available && !item.isSoldOut" class="text-xs font-medium text-amber-700">Not available right now</p>
+            <p *ngIf="item.isSoldOut" class="text-xs font-medium text-red-700">Sold out</p>
+          </div>
+          <img *ngIf="item.imageUrl" [src]="item.imageUrl" [width]="item.imageWidth || 160" [height]="item.imageHeight || 120" loading="lazy" class="h-20 w-24 rounded object-cover" alt="{{ item.name }}" />
+        </div>
+        <div class="mt-2 text-sm font-medium">
+          <span *ngFor="let variant of item.priceVariants; let isLast = last">{{ variant.label }} ${{ variant.price.toFixed(2) }}<span *ngIf="!isLast"> · </span></span>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
