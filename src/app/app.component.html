@@ -1,0 +1,12 @@
+<div class="min-h-screen bg-brandbg text-brandtext">
+  <header class="sticky top-0 z-10 border-b border-black/5 bg-brandbg/95 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <a routerLink="/" class="font-bold text-primary">{{ tenant().restaurantName }}</a>
+      <nav class="flex gap-4 text-sm">
+        <a routerLink="/menu" class="hover:text-primary">Menu</a>
+        <a *ngIf="tenant().orderingEnabled" class="rounded bg-primary px-3 py-1 text-white">Order</a>
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-5xl px-4 py-4"><router-outlet /></main>
+</div>

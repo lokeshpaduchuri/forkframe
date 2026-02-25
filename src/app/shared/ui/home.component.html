@@ -1,0 +1,10 @@
+<section class="space-y-6">
+  <h1 class="text-3xl font-bold text-primary">{{ content()?.tenant?.restaurantName }}</h1>
+  <p class="text-sm text-slate-600">{{ content()?.seo?.description }}</p>
+  <div>
+    <h2 class="text-lg font-semibold">Opening hours</h2>
+    <ul class="mt-2 space-y-1 text-sm">
+      <li *ngFor="let hour of content()?.hours">{{ hour }}</li>
+    </ul>
+  </div>
+</section>
